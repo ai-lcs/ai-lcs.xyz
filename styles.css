@@ -104,8 +104,11 @@ figure {
 }
 nav {
   display: flex;
-  gap: 32px;
+  gap: 25px;
   font-size: 14px;
+}
+.nav-toggle {
+  display: none;
 }
 nav a {
   color: #c4cedd;
@@ -264,6 +267,7 @@ h2 {
   background: linear-gradient(140deg, #2b384c, #253041);
 }
 .featured {
+  grid-column: 1 / -1;
   border-color: #7188a5;
   background: linear-gradient(140deg, #354963, #2b3a50);
 }
@@ -471,6 +475,47 @@ h2 {
 .sharing {
   border-top: 1px solid var(--line);
 }
+.practice {
+  border-top: 1px solid var(--line);
+}
+.practice-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 44px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #273344;
+}
+.practice-story h3 {
+  font-size: 23px;
+  font-weight: 500;
+  margin: 10px 0 14px;
+}
+.practice-story > div > p:last-child {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.95;
+}
+.practice-reports {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+}
+.practice-reports p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.practice-reports a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
 .sharing-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -569,6 +614,52 @@ h2 {
   }
 }
 @media (max-width: 700px) {
+  html {
+    scroll-padding-top: 86px;
+  }
+  .site-header {
+    z-index: 4;
+    background: var(--bg);
+  }
+  .site-header[data-nav-ready] {
+    position: sticky;
+    top: 0;
+  }
+  .nav-toggle:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-width: 88px;
+    min-height: 44px;
+    padding: 8px 12px;
+    background: #2d3c52;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: var(--ink);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .site-header nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .site-header[data-nav-ready]:not(.is-open) nav {
+    display: none;
+  }
+  .site-header nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font-size: 14px;
+    border-radius: 4px;
+    background: #273344;
+  }
   .hero-visual {
     width: 280px;
     max-width: 100%;
@@ -603,7 +694,7 @@ h2 {
     width: calc(100% - 40px);
   }
   .site-header {
-    min-height: 80px;
+    min-height: 72px;
     gap: 12px;
   }
   .wordmark {
@@ -615,11 +706,11 @@ h2 {
   }
   .hero {
     grid-template-columns: 1fr;
-    gap: 34px;
-    padding-block: 39px;
+    gap: 25px;
+    padding-block: 28px;
   }
   .greeting {
-    margin-top: 22px;
+    margin-top: 0;
     font-size: 18px;
   }
   h1 {
@@ -629,20 +720,44 @@ h2 {
     font-size: 28px;
   }
   .hero-line {
-    font-size: 25px;
-    margin-top: 23px;
+    font-size: 23px;
+    margin-top: 20px;
+  }
+  .hero-description {
+    font-size: 15px;
+  }
+  .hero-visual {
+    width: min(100%, 340px);
+    justify-self: center;
+  }
+  .portrait {
+    width: 100%;
   }
   .hero-actions {
     gap: 10px;
   }
   .button {
     padding: 10px 15px;
-    font-size: 12px;
+    font-size: 14px;
     gap: 14px;
   }
   .hero-actions .text-link {
-    font-size: 12px;
-    padding: 8px 0 8px 4px;
+    font-size: 14px;
+    padding: 10px 4px;
+    min-height: 44px;
+  }
+  .practice-story {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 23px;
+  }
+  .practice-story h3 {
+    font-size: 21px;
+  }
+  .practice-reports {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    align-items: stretch;
   }
   .section {
     padding-block: 48px;
@@ -659,6 +774,26 @@ h2 {
   }
   .project {
     padding: 23px;
+  }
+  .project > p,
+  .shared-item p {
+    font-size: 15px;
+  }
+  .project-kind {
+    font-size: 12px;
+  }
+  .tags span {
+    font-size: 12px;
+  }
+  .project-links {
+    gap: 4px 18px;
+    padding-top: 10px;
+    font-size: 14px;
+  }
+  .project-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   .project-top {
     margin-bottom: 16px;
@@ -696,7 +831,7 @@ h2 {
     margin-top: 14px;
   }
   .about-content > p {
-    font-size: 14px;
+    font-size: 15px;
   }
   .contact {
     flex-direction: column;
@@ -706,7 +841,18 @@ h2 {
     font-size: 29px;
   }
   .email-address {
-    font-size: 12px;
+    font-size: 14px;
+  }
+  .copy-button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .shared-item > a,
+  .friend-link-list a,
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   .site-footer {
     flex-wrap: wrap;

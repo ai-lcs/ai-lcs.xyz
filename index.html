@@ -23,7 +23,8 @@
     <a class="skip-link" href="#main">跳转到正文</a>
     <header class="site-header wrap">
       <a class="wordmark" href="#main" aria-label="ai-lcs 首页">ai-lcs</a>
-      <nav aria-label="主导航">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>菜单 <span aria-hidden="true">＋</span></button>
+      <nav id="site-nav" aria-label="主导航">
         <a
           href="https://ai-lcs.github.io/"
           target="_blank"
@@ -32,7 +33,7 @@
         >
         <a href="#work">项目</a><a href="#sharing">分享</a
         ><a href="#awards">奖项</a><a href="#about">关于</a
-        ><a href="#contact">联系</a>
+        ><a href="#practice">实践</a><a href="#contact">联系</a>
       </nav>
     </header>
     <main id="main">
@@ -92,6 +93,22 @@
           >
         </div>
         <div class="project-grid">
+          <article class="project featured">
+            <div class="project-top">
+              <span class="project-kind">导师项目 · 持续参与</span>
+            </div>
+            <h3>CRRT 设备虚拟仿真与控制系统</h3>
+            <p>
+              参与导师的医疗设备软件研发，独立设计与开发虚拟下位机控制界面，
+              并参与治疗流程、状态反馈与虚拟设备联调。这里记录我的具体工作与学习。
+            </p>
+            <div class="tags">
+              <span>C++</span><span>Qt</span><span>设备仿真</span>
+            </div>
+            <div class="project-links">
+              <a href="crrt.html">了解项目与我的贡献 →</a>
+            </div>
+          </article>
           <article class="project">
             <div class="project-top">
               <span class="project-kind">桌面应用</span>
@@ -105,6 +122,7 @@
               <span>C#</span><span>WPF</span><span>WebView2</span>
             </div>
             <div class="project-links">
+              <a href="focus-desk.html">设计与开发记录 →</a>
               <a
                 href="https://github.com/ai-lcs/focus-desktop"
                 target="_blank"
@@ -240,8 +258,16 @@
           <article class="award">
             <span class="award-year">2026</span>
             <div>
+              <h3>“高教社杯”全国大学生数学建模竞赛</h3>
+              <p>论文手、建模手</p>
+            </div>
+            <strong>浙江省一等奖</strong>
+          </article>
+          <article class="award">
+            <span class="award-year">2026</span>
+            <div>
               <h3>全国大学生统计建模大赛</h3>
-              <p>建模手、代码手</p>
+              <p>代码手</p>
             </div>
             <strong class="award-pair"><span>校赛一等奖</span><span>赛区三等奖</span></strong>
           </article>
@@ -297,13 +323,33 @@
           </p>
         </div>
       </section>
+      <section id="practice" class="wrap section practice" aria-labelledby="practice-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">05</p>
+            <h2 id="practice-title">社会实践</h2>
+          </div>
+        </div>
+        <article class="practice-story">
+          <div>
+            <p class="project-kind">2026 · 乡村振兴 · 调研与写作</p>
+            <h3>绍兴王坛乡村振兴调研</h3>
+            <p>参与浙江理工大学与清华大学联建的乡村振兴社会实践，赴绍兴王坛开展调研，主要承担调研报告内容撰写与成果整合。从实地观察到梳理材料、组织论证，让调研中的发现成为能够交流和使用的成果。</p>
+          </div>
+          <div class="practice-reports">
+            <p>相关媒体报道</p>
+            <a href="https://m.shaoxing.com.cn/p/3455113.html" target="_blank" rel="noopener noreferrer">绍兴网 · 阅读报道 ↗</a>
+            <a href="https://wap.cztv.com/tv/80/2924420.html?play=1" target="_blank" rel="noopener noreferrer">浙江电视台 · 观看视频 ↗</a>
+          </div>
+        </article>
+      </section>
       <section
         id="contact"
         class="wrap section contact"
         aria-labelledby="contact-title"
       >
         <div>
-          <p class="eyebrow">05</p>
+          <p class="eyebrow">06</p>
           <h2 id="contact-title">联系我</h2>
           <p>欢迎交流数据、建模、AI 工具与项目合作。</p>
         </div>

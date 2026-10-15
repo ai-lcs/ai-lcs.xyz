@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="李承晟参与 CRRT 设备虚拟仿真与控制系统的项目记录：虚拟下位机界面、治疗流程开发与仿真联调。" />
+    <meta name="theme-color" content="#1e2735" />
+    <meta property="og:title" content="CRRT 设备虚拟仿真与控制系统 · Kevin Li" />
+    <meta property="og:description" content="从操作界面到虚拟设备，记录我在导师项目中的具体参与与工程学习。" />
+    <title>CRRT 设备虚拟仿真与控制系统 · Kevin Li</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="projects.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳转到正文</a>
+    <header class="site-header wrap">
+      <a class="wordmark" href="index.html" aria-label="ai-lcs 首页">ai-lcs</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>菜单 <span aria-hidden="true">＋</span></button>
+      <nav id="site-nav" aria-label="主导航">
+        <a href="index.html#work">所有项目</a>
+        <a href="focus-desk.html">Focus Desk</a>
+        <a href="index.html#awards">荣誉</a>
+        <a href="index.html#practice">实践</a>
+        <a href="index.html#contact">联系</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap case-page">
+      <a class="back-link" href="index.html#work">← 返回项目与实践</a>
+      <article>
+        <header class="case-intro">
+          <p class="eyebrow">导师项目 / 2026.09 至今</p>
+          <h1>CRRT 设备虚拟仿真<br />与控制系统</h1>
+          <p class="case-lead">在已有设备与软件体系上，理解控制链路，开发虚拟下位机界面，参与治疗流程与虚拟设备联调。</p>
+          <dl class="case-meta">
+            <div><dt>项目性质</dt><dd>导师指导下的团队研发</dd></div>
+            <div><dt>我的参与</dt><dd>界面开发、流程开发、仿真联调</dd></div>
+            <div><dt>技术与方法</dt><dd>C++ · Qt · Git · 物理仿真</dd></div>
+          </dl>
+        </header>
+        <figure class="case-figure">
+          <a class="diagram-link" href="assets/crrt-overview.webp" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看 CRRT 项目概览大图">
+            <img src="assets/crrt-overview.webp" width="1536" height="1024" alt="CRRT 概念总览：操作界面、治疗控制、设备抽象与虚拟设备之间传递指令和状态，物理建模、数据共享及日志测试提供支撑。我的参与包括虚拟下位机界面、治疗流程开发与仿真联调。" fetchpriority="high" />
+          </a>
+          <figcaption>项目结构的概念示意，使用 AI 辅助绘制；图中设备与界面为示意。点击图片可查看大图。</figcaption>
+        </figure>
+        <nav class="case-toc" aria-label="本页目录">
+          <a href="#context">项目背景</a><a href="#contribution">我的工作</a><a href="#verification">如何验证</a><a href="#learning">收获与进展</a>
+        </nav>
+        <section id="context" class="case-section">
+          <p class="eyebrow">01 / 项目背景</p>
+          <h2>让软件控制与设备反馈连起来</h2>
+          <p>CRRT 是连续性肾脏替代治疗的简称。我参与的是相关设备的上位机与虚拟仿真软件研发：操作界面发起请求，控制逻辑组织流程，设备抽象衔接接口，虚拟设备提供可用于开发联调的运行环境。</p>
+          <p>这样的项目需要同时理解“希望设备做什么”和“设备实际反馈了什么”。界面、控制状态与反馈数据之间是否一致，是开发中需要持续核对的问题。</p>
+          <aside class="case-note">项目基于导师与团队已有的设备和软件基础展开。以下内容聚焦我的参与，源码与内部实现不公开。</aside>
+        </section>
+        <section id="contribution" class="case-section">
+          <p class="eyebrow">02 / 我的工作</p>
+          <h2>从界面开发，逐步走进控制流程</h2>
+          <div class="case-cards">
+            <article><span class="step-number">01</span><h3>虚拟下位机控制界面</h3><p>独立承担前端控制界面的设计与开发，组织设备状态和操作入口，让联调时的观察与操作更清楚。界面需要与设备交互方式相配合，也需要在不同窗口尺寸下保持可用。</p></article>
+            <article><span class="step-number">02</span><h3>治疗模式与状态流程</h3><p>参与 CVVH / CVVHD 相关开发，围绕泵速协调、超滤量计算、状态切换及异常报警，逐步理解治疗业务与执行反馈的关系。相关工作仍在持续推进。</p></article>
+            <article><span class="step-number">03</span><h3>虚拟设备联调与排查</h3><p>基于虚拟下位机开展软件联调与测试，结合状态变化、反馈数据和日志追踪问题，核对指令下发后的行为，并关注停止、异常和再次进入流程时的状态。</p></article>
+          </div>
+        </section>
+        <section id="verification" class="case-section">
+          <p class="eyebrow">03 / 如何验证</p>
+          <h2>把“能运行”拆成可检查的过程</h2>
+          <p>我在这个项目中逐步建立的一种习惯，是沿着一次操作核对完整链路，而不是只看界面是否变化。</p>
+          <ol class="case-steps">
+            <li><strong>操作发出</strong><span>明确当前模式、会话和操作前提，确认请求进入对应的控制流程。</span></li>
+            <li><strong>执行与反馈</strong><span>核对设备反馈的来源和有效性，区分目标值、指令回显与实际观测。</span></li>
+            <li><strong>状态与记录</strong><span>结合界面、控制状态及日志检查结果，保留问题出现的条件与复现过程。</span></li>
+            <li><strong>退出与重入</strong><span>关注停止、异常及新会话中的状态清理，避免只覆盖一次正常运行。</span></li>
+          </ol>
+          <aside class="case-note"><strong>验证范围：</strong>本页介绍软件开发与虚拟设备联调经历。仿真测试用于检验所覆盖的软件行为，真机性能与临床安全需要各自独立的验证。</aside>
+        </section>
+        <section id="learning" class="case-section">
+          <p class="eyebrow">04 / 收获与进展</p>
+          <h2>在已有系统中理解自己的每一处修改</h2>
+          <p>与个人小工具相比，这个项目让我更多地面对模块边界、既有代码和团队协作。一次界面操作背后可能连接着多层状态；定位问题，需要把指令、反馈与日志放在一起看。</p>
+          <p>当前继续参与治疗模式开发和仿真联调。对我而言，接下来的重点是把每一段流程的前提、行为和检查方法弄清楚，逐步提高修改与验证的可靠性。</p>
+        </section>
+        <div class="case-ending"><p>想进一步交流这段项目经历？</p><a class="button button-primary" href="mailto:2025326601017@mails.zstu.edu.cn">联系我 ↗</a><a class="text-link" href="focus-desk.html">下一个项目：Focus Desk →</a></div>
+      </article>
+    </main>
+    <footer class="site-footer wrap"><span>© <span id="year">2026</span> Kevin Li · 李承晟</span><div><a href="index.html">返回首页</a><a href="#main">回到顶部 ↑</a></div></footer>
+  </body>
+</html>
