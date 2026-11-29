@@ -325,3 +325,45 @@
     flex: 1 1 140px;
   }
 }
+.focus-demo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #162c26;
+}
+.demo-player { position: relative; }
+.demo-play {
+  position: absolute;
+  left: 5%;
+  bottom: 9%;
+  padding: .55em 1em;
+  border: 0;
+  border-radius: 2em;
+  background: #d8f6e5;
+  color: #162c26;
+  font: inherit;
+  cursor: pointer;
+}
+.focus-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: 32px;
+  align-items: center;
+}
+.focus-intro h1 { margin: 8px 0 14px; line-height: 1.05; }
+.focus-promise {
+  margin: 0;
+  font: 500 clamp(28px, 3.3vw, 44px)/1.3 "Noto Serif SC", "Songti SC", serif;
+  color: #e7efed;
+}
+.focus-copy { max-width: 34em; color: #c4cedd; line-height: 1.8; }
+.focus-intro .demo-player { overflow: hidden; border: 1px solid #566674; border-radius: 12px; }
+.focus-intro .case-meta { grid-column: 1 / -1; margin: 0; }
+.focus-intro .demo-play { bottom: 6%; background: #edf3ef; color: #182b39; }
+@media (max-width: 760px) {
+  .focus-intro { grid-template-columns: 1fr; gap: 22px; }
+  .focus-promise br { display: none; }
+}
+.demo-credit { color: var(--muted); margin: 32px 0 0; font-size: 0.85rem; line-height: 1.7; }

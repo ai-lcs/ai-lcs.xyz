@@ -15,6 +15,20 @@ if (copyButton && navigator.clipboard && window.isSecureContext) {
 }
 
 const siteHeader = document.querySelector(".site-header");
+const demoVideo = document.querySelector(".focus-demo");
+const demoPlay = document.querySelector(".demo-play");
+if (demoVideo && demoPlay) {
+  demoVideo.controls = false;
+  demoPlay.hidden = false;
+  demoPlay.addEventListener("click", () => {
+    demoVideo.controls = true;
+    demoVideo.play().catch(() => demoVideo.focus());
+  });
+  demoVideo.addEventListener("playing", () => {
+    if (document.activeElement === demoPlay) demoVideo.focus();
+    demoPlay.hidden = true;
+  }, { once: true });
+}
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.getElementById("site-nav");
 if (navToggle && siteNav) {
