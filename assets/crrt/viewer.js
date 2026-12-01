@@ -6,16 +6,13 @@
   const descriptions = {
     blood: ['血泵', '血液沿引血管路到达泵头，随后进入滤器。沿箭头可以追踪血液回路。'],
     filter: ['滤器剖面', '血液经过中空纤维内部。剖面将纤维束与膜外空间分开显示，便于观察两侧流向。'],
-    replacement: ['置换液支路', 'CVVH 模式下，置换液通过置换泵进入血路。滤器排出的液体中包含需要补回的体积。'],
-    dialysate: ['透析液支路', 'CVVHD 模式下，透析液沿膜外侧逆向流动，小分子可以沿浓度梯度跨膜扩散。'],
-    waste: ['废液收集', '滤器膜外侧排出的液体汇入废液袋。废液量包含模式所用的辅助液体，不能直接当作净脱水量。'],
+    replacement: ['置换液支路', '这条支路把置换液补入血路，在 CVVH 与 CVVHDF 中启用。'],
+    dialysate: ['透析液支路', '这条支路让透析液流经膜外侧，在 CVVHD 与 CVVHDF 中启用。'],
+    waste: ['废液收集', '沿废液支路可以看到，滤器膜外侧排出的液体汇入废液袋。'],
     trap: ['静脉壶', '血液离开滤器后经过静脉壶，随后沿回血管路返回。']
   };
-  const modes = {
-    CVVH: '沿血路观察滤器与置换液的连接。水分跨膜时携带部分溶质，置换液补入血路。',
-    CVVHD: '血路保持相同。透析液沿滤器膜外侧逆向流动，与纤维内的血液隔膜交换溶质。'
-  };
-  let mode = 'CVVH';
+  const modes = window.CRRT_MODES;
+  let mode = window.crrtSelectedMode || 'SCUF';
   let part = null;
   let paused = motion.matches;
   let device, renderer, camera, controls, frame, destination;
@@ -39,12 +36,12 @@
 
   function refresh() {
     dirty = true;
-    $('#mode-description').textContent = modes[mode];
+    $('#mode-description').textContent = modes[mode].name + '。' + modes[mode].summary;
     $('#part-title').textContent = part ? descriptions[part][0] : '整机视图';
-    const inactive = (part === 'replacement' && mode === 'CVVHD') || (part === 'dialysate' && mode === 'CVVH');
+    const inactive = modes[mode][part] === false;
     $('#part-description').textContent = (part ? descriptions[part][1] : '选择部件，查看它在液路中的位置和作用。') + (inactive ? ' 当前模式下这条支路停用。' : '');
     document.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-pressed', b.dataset.part === part));
-    document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+    workbench.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
     $('#pause').textContent = paused ? '继续动画' : '暂停动画';
     $('#pause').setAttribute('aria-pressed', paused);
     device?.setMode(mode);
@@ -71,12 +68,21 @@
     focusView();
   }
   document.querySelectorAll('[data-part]').forEach(b => b.onclick = () => choose(b.dataset.part));
-  document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; refresh(); });
+  workbench.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+    window.crrtSelectedMode = mode = b.dataset.mode;
+    refresh();
+  });
   $('#reset').onclick = () => choose(null);
   $('#pause').onclick = () => { paused = !paused; refresh(); };
   motion.addEventListener('change', () => { paused = motion.matches; refresh(); });
   function showFallback() {
     cancelAnimationFrame(frame);
+    window.setCRRTDeviceVisible = visible => {
+      if (visible) {
+        mode = window.crrtSelectedMode || mode;
+        refresh();
+      }
+    };
     renderer?.domElement.remove();
     controls?.dispose();
     controls = null;
@@ -149,7 +155,7 @@
       const r = canvas.getBoundingClientRect();
       const ray = new THREE.Raycaster();
       ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},camera);
-      const hit = ray.intersectObjects(Object.values(device.parts).flatMap(p=>p.objects).filter(m=>m.visible),false)[0];
+      const hit = ray.intersectObjects(device.surfaces,false).find(({object}) => object.visible);
       if (hit?.object.userData.part) choose(hit.object.userData.part);
     });
     canvas.addEventListener('keydown', e => {
@@ -185,7 +191,18 @@
       }
       frame = requestAnimationFrame(draw);
     }
-    frame = requestAnimationFrame(draw);
+    window.setCRRTDeviceVisible = visible => {
+      cancelAnimationFrame(frame);
+      if (visible && !document.hidden) {
+        mode = window.crrtSelectedMode || mode;
+        refresh();
+        previous = performance.now();
+        resize();
+        frame = requestAnimationFrame(draw);
+      }
+    };
+    document.addEventListener('visibilitychange', () => window.setCRRTDeviceVisible?.(!workbench.hidden));
+    window.setCRRTDeviceVisible(!workbench.hidden);
   } catch (error) {
     console.warn('CRRT 三维视图不可用',error);showFallback();
   }

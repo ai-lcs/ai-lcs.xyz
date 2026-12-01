@@ -205,14 +205,16 @@ window.createCRRTDevice = function createCRRTDevice(scene) {
   line('dialysate',[[1.48,3.08,-.39],[1.56,2.98,.05],[1.54,3.38,.27],[1.18,3.68,.35],[.78,3.61,.43],[.53,3.27,.51],[.34,2.99,.61],[.24,2.70,.61],[.04,2.75,.60],[.03,2.97,.61],[.29,3.12,.69],[.62,3.19,.70],[.89,3.24,.70]],azure,'filter');
   line('waste',[[1.18,2.54,.70],[1.32,2.51,.68],[1.32,2.23,.62],[1.10,2.07,.56],[.66,2.12,.53],[.36,2.28,.60],[.29,2.50,.60],[.08,2.51,.60],[.00,2.33,.60],[.10,2.15,.58],[.14,1.96,.47],[.13,1.81,.17]],amber,'filter');
   const up=v(0,1,0);
+  label('人体引血 →',.55,.12,-1.42,2.84,.96,'#812b3b');
+  label('← 返回人体',.55,.12,-1.42,2.23,.96,'#66354d');
   let mode='CVVH', selection=null;
-  function active(key){return !((key==='dialysate'&&mode==='CVVH')||(key==='replacement'&&mode==='CVVHD'));}
+  function active(key){return window.CRRT_MODES[mode][key] !== false;}
   function style() {
     const cut=selection==='filter';
     casing.visible=!cut;shellSlice.visible=cut;
     frontFibres.forEach(f=>f.visible=!cut);
-    cutBlood.visible=cut;innerArrow.visible=cut;outerArrow.visible=cut&&mode==='CVVHD';
-    crossArrows.forEach(a=>a.visible=cut&&mode==='CVVH');
+    cutBlood.visible=cut;innerArrow.visible=cut;outerArrow.visible=cut&&active('dialysate');
+    crossArrows.forEach(a=>a.visible=cut&&(active('replacement')||mode==='SCUF'));
     for (const p of paths) {
       const live=active(p.key), highlighted=selection===p.key||selection===p.extraPart;
       p.mat.color.setHex(live?p.color:0xb6bebe);
@@ -236,5 +238,7 @@ window.createCRRTDevice = function createCRRTDevice(scene) {
     for(const p of rotors) if(active(p.key))p.rotor.rotation.z=-t*1.5;
   }
   style();update(0);
-  return {parts, setMode(value){mode=value;style();}, select(value){selection=value;style();}, update};
+  const surfaces=[];
+  rig.traverse(object => { if (object.isMesh) surfaces.push(object); });
+  return {parts, surfaces, setMode(value){mode=value;style();}, select(value){selection=value;style();}, update};
 };

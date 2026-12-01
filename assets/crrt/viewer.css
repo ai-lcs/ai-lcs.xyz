@@ -10,6 +10,19 @@
 }
 * { box-sizing: border-box; }
 .workbench:fullscreen { width: 100vw; height: 100dvh; border: 0; border-radius: 0; overflow-y: auto; }
+.exhibit-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; padding: 6px; background: #e3ebeb; border-radius: 12px; width: fit-content; max-width: 100%; }
+.exhibit-nav a { color: #334f59; padding: 8px clamp(10px,1.4vw,22px); font-size: 14px; border-radius: 8px; }
+.exhibit-nav a[aria-current] { color: white; background: #244951; }
+.exhibit-nav a:hover { box-shadow: inset 0 0 0 1px #86a6a8; }
+.diagram-route { display: inline-block; margin-top: 16px; color: #196665; text-decoration: underline; }
+#exhibit:focus { outline: none; }
+.static-exhibit img { display:block; width:min(600px,100%);height:auto; }
+.static-exhibit nav { display:flex;flex-wrap:wrap;gap:14px; }
+.static-exhibit nav a { text-decoration:underline; }
+@media(max-width:550px) {
+  .exhibit-nav { display:grid;grid-template-columns: repeat(5,minmax(0,1fr));width:100%;gap:0;padding:4px; }
+  .exhibit-nav a { padding:10px 0;text-align:center;font-size:12px; }
+}
 body { margin: 0; }
 button, a { font: inherit; }
 button { cursor: pointer; color: inherit; }
