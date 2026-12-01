@@ -76,6 +76,7 @@
   $('#pause').onclick = () => { paused = !paused; refresh(); };
   motion.addEventListener('change', () => { paused = motion.matches; refresh(); });
   function showFallback() {
+    $('#cutaway').hidden = true;
     cancelAnimationFrame(frame);
     window.setCRRTDeviceVisible = visible => {
       if (visible) {
@@ -137,6 +138,15 @@
     const shadow = new THREE.Mesh(new THREE.PlaneGeometry(5.5,3.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(pad),transparent:true,depthWrite:false}));
     shadow.rotation.x = -Math.PI/2;shadow.position.y=-.012;scene.add(shadow);
     device = window.createCRRTDevice(scene);
+    const cutaway = $('#cutaway');
+    cutaway.disabled = false;
+    cutaway.onclick = () => {
+      const enabled = cutaway.getAttribute('aria-pressed') !== 'true';
+      device.setCutaway(enabled);
+      cutaway.setAttribute('aria-pressed',String(enabled));
+      renderer.shadowMap.needsUpdate = true;
+      dirty = true;
+    };
     refresh();
     function resize() {
       const {width,height} = host.getBoundingClientRect();
@@ -155,7 +165,7 @@
       const r = canvas.getBoundingClientRect();
       const ray = new THREE.Raycaster();
       ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},camera);
-      const hit = ray.intersectObjects(device.surfaces,false).find(({object}) => object.visible);
+      const hit = ray.intersectObjects(device.surfaces,false).find(({object}) => object.visible && !object.userData.pickThrough);
       if (hit?.object.userData.part) choose(hit.object.userData.part);
     });
     canvas.addEventListener('keydown', e => {

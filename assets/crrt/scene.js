@@ -19,6 +19,12 @@ window.createCRRTDevice = function createCRRTDevice(scene) {
   const red = 0xb72a3d, returning = 0x884363, mint = 0x299686;
   const azure = 0x327fb8, amber = 0xb17e2f;
   const glass = paint(0xc0e6e1, .18, .06, {transparent:true, opacity:.23, depthWrite:false});
+  const shellGlass = paint(0x9fc4cb,.31,.08,{transparent:true,opacity:.29,depthWrite:false});
+  const panelGlass = paint(0xc3e0e0,.27,.04,{transparent:true,opacity:.19,depthWrite:false});
+  const skins = [];
+  function skin(mesh, transparentMaterial) {
+    skins.push({mesh,solid:mesh.material,glass:transparentMaterial});
+  }
   const object = (geo, mat, pos, key) => {
     const m = new T.Mesh(geo, mat);
     m.position.copy(pos);
@@ -58,10 +64,12 @@ window.createCRRTDevice = function createCRRTDevice(scene) {
     const ctx=c.getContext('2d'); ctx.scale(c.width/w,c.height/h); draw(ctx,w,h);
     const map=new T.CanvasTexture(c); map.encoding=T.sRGBEncoding;
     const mat=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false});
-    return object(new T.PlaneGeometry(w,h),mat,v(x,y,z),key);
+    const face=object(new T.PlaneGeometry(w,h),mat,v(x,y,z),key);
+    face.renderOrder=2;
+    return face;
   }
   function label(text,w,h,x,y,z,color,key) {
-    sign(w,h,x,y,z,(c,width,height)=>{
+    return sign(w,h,x,y,z,(c,width,height)=>{
       c.fillStyle=color;c.font='bold '+(height*.77)+'px Arial';c.textBaseline='middle';
       c.fillText(text,0,height*.53,width);
     },key);
@@ -73,10 +81,10 @@ window.createCRRTDevice = function createCRRTDevice(scene) {
     rod([x-.10,.18,z],[x+.10,.18,z],.17,rubber);
     rod([x-.105,.18,z],[x+.105,.18,z],.083,steel);
   }
-  rounded(.92,1.60,.43,.13,white,0,1.30,-.26);
+  skin(rounded(.92,1.60,.43,.13,white,0,1.30,-.26),shellGlass);
   rounded(.53,1.48,.032,.06,inset,0,1.30,-.495);
-  rounded(1.66,1.48,.74,.15,white,-.03,2.65,-.035);
-  rounded(1.59,1.26,.11,.095,porcelain,-.03,2.68,.38);
+  skin(rounded(1.66,1.48,.74,.15,white,-.03,2.65,-.035),shellGlass);
+  skin(rounded(1.59,1.26,.11,.095,porcelain,-.03,2.68,.38),panelGlass);
   rounded(1.52,.16,.14,.055,graphite,-.03,1.99,.35);
   for(let i=0;i<7;i++) rounded(.021,.065,.009,.009,inset,-.67+i*.059,2.02,.429);
   // Protective push handle and service vents are visible when orbiting the chassis.
@@ -134,6 +142,9 @@ window.createCRRTDevice = function createCRRTDevice(scene) {
   const rotors=[];
   function pump(key,x,y,color) {
     const cz=.535;
+    // Schematic drive axis behind each external pump head.
+    rod([x,y,-.21],[x,y,.39],.079,steel,key);
+    rod([x,y,-.24],[x,y,.04],.133,graphite,key);
     rod([x,y,.418],[x,y,cz],.211,inset,key);
     rod([x,y,cz],[x,y,.565],.188,paint(color),key);
     rod([x,y,.568],[x,y,.611],.155,porcelain,key);
@@ -189,9 +200,11 @@ window.createCRRTDevice = function createCRRTDevice(scene) {
   for (const y of [2.14,2.50]) rod([tx,y-.03,tz],[tx,y+.03,tz],.081,white,'trap');
   rod([tx,2.32,.38],[tx,2.32,.94],.037,inset,'trap');
   const paths=[];
+  const tubeWall = paint(0xb1d9db,.18,.02,{transparent:true,opacity:.22,depthWrite:false});
   function line(key, points, color, extraPart) {
     const mat=paint(color,.32);
-    const curve=pipe(points,.031,mat,key);
+    const curve=pipe(points,.024,mat,key);
+    object(new T.TubeGeometry(curve,Math.max(24,points.length*8),.042,10,false),tubeWall,v(0,0,0),key);
     const arrows=[];
     const count=Math.max(2,Math.round(curve.getLength()/.47));
     const arrowMat=paint(0xfff8df,.40);
@@ -205,8 +218,8 @@ window.createCRRTDevice = function createCRRTDevice(scene) {
   line('dialysate',[[1.48,3.08,-.39],[1.56,2.98,.05],[1.54,3.38,.27],[1.18,3.68,.35],[.78,3.61,.43],[.53,3.27,.51],[.34,2.99,.61],[.24,2.70,.61],[.04,2.75,.60],[.03,2.97,.61],[.29,3.12,.69],[.62,3.19,.70],[.89,3.24,.70]],azure,'filter');
   line('waste',[[1.18,2.54,.70],[1.32,2.51,.68],[1.32,2.23,.62],[1.10,2.07,.56],[.66,2.12,.53],[.36,2.28,.60],[.29,2.50,.60],[.08,2.51,.60],[.00,2.33,.60],[.10,2.15,.58],[.14,1.96,.47],[.13,1.81,.17]],amber,'filter');
   const up=v(0,1,0);
-  label('人体引血 →',.55,.12,-1.42,2.84,.96,'#812b3b');
-  label('← 返回人体',.55,.12,-1.42,2.23,.96,'#66354d');
+  label('人体引血 →',.55,.12,-1.42,2.84,.96,'#812b3b').name='access-label';
+  label('← 返回人体',.55,.12,-1.42,2.23,.96,'#66354d').name='return-label';
   let mode='CVVH', selection=null;
   function active(key){return window.CRRT_MODES[mode][key] !== false;}
   function style() {
@@ -240,5 +253,13 @@ window.createCRRTDevice = function createCRRTDevice(scene) {
   style();update(0);
   const surfaces=[];
   rig.traverse(object => { if (object.isMesh) surfaces.push(object); });
-  return {parts, surfaces, setMode(value){mode=value;style();}, select(value){selection=value;style();}, update};
+  function setCutaway(enabled) {
+    for (const {mesh,solid,glass} of skins) {
+      mesh.material=enabled?glass:solid;
+      mesh.castShadow=!enabled;
+      mesh.userData.pickThrough=enabled;
+    }
+  }
+  setCutaway(true);
+  return {parts, surfaces, setCutaway, setMode(value){mode=value;style();}, select(value){selection=value;style();}, update};
 };
