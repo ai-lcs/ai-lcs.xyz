@@ -53,7 +53,7 @@
     const target = part ? device.parts[part].target.clone() : new THREE.Vector3(0, 2.48, 0);
     const vertical = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const distance = part ? Math.max(3.1, 2.25 / camera.aspect) : Math.max(2.93 / vertical, 2.35 / (camera.aspect * vertical));
-    const direction = new THREE.Vector3(part ? 0.17 : 0.39, part ? 0.12 : 0.14, 1).normalize();
+    const direction = new THREE.Vector3(part ? 0.17 : 0.84, part ? 0.12 : 0.24, 1).normalize();
     destination = { target, eye: target.clone().addScaledVector(direction, distance) };
     if (immediate || motion.matches) {
       camera.position.copy(destination.eye);

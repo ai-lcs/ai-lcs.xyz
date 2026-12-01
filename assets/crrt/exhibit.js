@@ -10,7 +10,7 @@
   function loadScript(name) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = 'assets/crrt/' + name + '.js';
+      script.src = 'assets/crrt/' + name + '.js' + (['scene', 'viewer'].includes(name) ? '?v=cutaway2' : '');
       script.onload = resolve;
       script.onerror = reject;
       document.head.append(script);

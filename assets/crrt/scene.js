@@ -19,8 +19,8 @@ window.createCRRTDevice = function createCRRTDevice(scene) {
   const red = 0xb72a3d, returning = 0x884363, mint = 0x299686;
   const azure = 0x327fb8, amber = 0xb17e2f;
   const glass = paint(0xc0e6e1, .18, .06, {transparent:true, opacity:.23, depthWrite:false});
-  const shellGlass = paint(0x9fc4cb,.31,.08,{transparent:true,opacity:.29,depthWrite:false});
-  const panelGlass = paint(0xc3e0e0,.27,.04,{transparent:true,opacity:.19,depthWrite:false});
+  const shellGlass = paint(0x9fc4cb,.31,.08,{transparent:true,opacity:.20,depthWrite:false});
+  const panelGlass = paint(0xc3e0e0,.27,.04,{transparent:true,opacity:.12,depthWrite:false});
   const skins = [];
   function skin(mesh, transparentMaterial) {
     skins.push({mesh,solid:mesh.material,glass:transparentMaterial});
