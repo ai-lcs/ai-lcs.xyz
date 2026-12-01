@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#eef2f3" />
+    <meta name="description" content="在浏览器里旋转 CRRT 三维设备、查看滤器剖面，跟随血路比较 CVVH 与 CVVHD 两种模式。" />
+    <meta property="og:title" content="CRRT 三维设备探索 · 李承晟" />
+    <meta property="og:image" content="https://ai-lcs.xyz/assets/crrt/device.webp" />
+    <title>CRRT 三维设备探索 · Kevin Li</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/crrt/viewer.css" />
+    <script defer src="assets/crrt/three.min.js"></script>
+    <script defer src="assets/crrt/OrbitControls.js"></script>
+    <script defer src="assets/crrt/scene.js"></script>
+    <script defer src="assets/crrt/viewer.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#controls">跳到模型控制</a>
+    <header class="topbar">
+      <a class="wordmark" href="index.html" aria-label="ai-lcs 主页">ai-lcs</a>
+      <a class="back" href="crrt.html"><span aria-hidden="true">←</span> 返回 CRRT 作品页</a>
+    </header>
+    <main>
+      <div class="page-heading">
+        <h1><span lang="en">CRRT</span> 三维设备探索</h1>
+        <span class="simulation">软件仿真示意</span>
+      </div>
+      <div class="workbench">
+        <section class="stage" aria-label="三维设备视图">
+          <div id="viewport" aria-label="可旋转的 CRRT 设备模型">
+            <img class="fallback" src="assets/crrt/device.webp" alt="CRRT 教学模型，前面板装有泵组，侧面连接滤器与液袋。" hidden />
+          </div>
+          <noscript><img class="no-js-model" src="assets/crrt/device.webp" alt="CRRT 设备模型静态图" /></noscript>
+          <div class="stage-footer">
+            <p class="gesture">拖动旋转 <span>·</span> 滚轮或双指缩放</p>
+            <div class="view-actions">
+              <button id="fullscreen" type="button" hidden>全屏探索</button>
+              <button id="pause" type="button" aria-pressed="false">暂停动画</button>
+              <button id="reset" type="button">复位视角</button>
+            </div>
+          </div>
+        </section>
+        <aside class="inspector" id="controls" tabindex="-1" aria-label="模型控制">
+          <section class="controls-section" aria-labelledby="mode-label">
+            <h2 id="mode-label">治疗模式</h2>
+            <div class="mode-switch" role="group" aria-labelledby="mode-label">
+              <button type="button" data-mode="CVVH" aria-pressed="true">CVVH</button>
+              <button type="button" data-mode="CVVHD" aria-pressed="false">CVVHD</button>
+            </div>
+            <p id="mode-description" aria-live="polite">CVVH 使用置换液，滤器以对流交换为主。</p>
+          </section>
+          <section class="controls-section" aria-labelledby="parts-label">
+            <h2 id="parts-label">探索部件</h2>
+            <div class="parts" role="group" aria-labelledby="parts-label">
+              <button type="button" data-part="blood" aria-pressed="false">血泵</button>
+              <button type="button" data-part="filter" aria-pressed="false">滤器</button>
+              <button type="button" data-part="trap" aria-pressed="false">静脉壶</button>
+              <button type="button" data-part="replacement" aria-pressed="false">置换液袋</button>
+              <button type="button" data-part="dialysate" aria-pressed="false">透析液袋</button>
+              <button type="button" data-part="waste" aria-pressed="false">废液袋</button>
+            </div>
+          </section>
+          <section class="detail" aria-live="polite" aria-atomic="true">
+            <h2 id="part-title">整机视图</h2>
+            <p id="part-description">点选模型上的部件或上方名称，观察它的位置、连接管路和流向。</p>
+          </section>
+          <p id="viewer-status" role="status"></p>
+          <noscript><p>启用 JavaScript 后可操作三维模型。CVVH 使用置换液，CVVHD 使用透析液，两者共用血液回路。</p></noscript>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

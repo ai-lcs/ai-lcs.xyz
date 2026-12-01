@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+  --ink: #192e3c;
+  --text: #405766;
+  --soft: #edf2f3;
+  --line: #c5d0d3;
+  --teal: #115e62;
+  --sans: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--soft);
+  scroll-behavior: smooth;
+}
+* {box-sizing: border-box}
+body,h1,h2,h3,p,dl,dd,figure,ol {margin: 0}
+a {color: inherit; text-decoration: none}
+a:focus-visible {outline: 3px solid #147f92; outline-offset: 4px}
+.shell {width: min(1250px, calc(100% - clamp(40px, 9vw, 144px))); margin-inline: auto}
+.skip {position: absolute; left: 12px; top: -80px; padding: 10px 20px; background: #fff; z-index: 5}
+.skip:focus {top: 8px}
+.masthead, .masthead nav, .actions, footer, .instrument figcaption, .closing {display: flex; align-items: center}
+.masthead {height: 76px; border-bottom: 1px solid var(--line); justify-content: space-between}
+.brand {font: 700 26px/1 Consolas, monospace; letter-spacing: -2px}
+.brand span {color: var(--teal)}
+.masthead nav {gap: 16px; font-size: 13px}
+.masthead nav span {color: #8a9ba3}
+.masthead nav a[aria-current] {font-weight: 700; letter-spacing: .05em}
+.opening {display: grid; grid-template-columns: minmax(0,.91fr) minmax(0,1.09fr); align-items: center; gap: clamp(30px,4.4vw,70px); padding-block: clamp(48px,6vw,92px); border-bottom: 1px solid var(--line)}
+.byline,.caption,.instrument figcaption {font-size: 12px; font-weight: 650; letter-spacing: .09em}
+.byline {display: flex; align-items: center; gap: 12px; color: var(--teal)}
+.byline span {height: 1px; width: 26px; background: currentColor}
+h1 {font-size: clamp(37px,3.7vw,58px); line-height: 1.2; letter-spacing: -.045em; margin-block: 20px}
+h1 > span {display: block; font-size: clamp(68px,7vw,110px); font-weight: 650; letter-spacing: -.068em; line-height: .94; margin-bottom: 15px}
+.lead,.section-head > p:not(.caption),.roles dd,.case-intro,.sequence p,.closing p:not(.caption) {font-size: 16px; line-height: 1.9; color: var(--text)}
+.lead {max-width: 31em}
+.actions {gap: 25px; flex-wrap: wrap; margin-top: 28px}
+.primary,.under {display: inline-flex; align-items: center; gap: 15px; font-size: 14px; font-weight: 650}
+.primary {padding: 13px 21px; border-radius: 7px; color: white; background: var(--teal)}
+.primary:hover {background: #0b474a}
+.primary span {font: 20px/1 var(--sans)}
+.under {border-bottom: 1px solid #859d9e; padding-block: 3px}
+.under:hover,footer a:hover,.masthead nav a:hover {color: var(--teal)}
+.instrument {border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #dae4e8}
+.instrument a {display:block}
+.instrument a:focus-visible {outline-offset: -4px}
+.instrument img {display: block; width: 100%; height: auto}
+.instrument figcaption {padding: 12px 17px; border-top: 1px solid var(--line); justify-content: space-between; background: #e5ecee; color: #48616d}
+.work {display: grid; grid-template-columns: .8fr 1.2fr; gap: 12%; padding-block: clamp(58px,7vw,105px)}
+.caption {color: var(--teal); margin-bottom: 12px}
+h2 {font-size: clamp(27px,3.1vw,43px); letter-spacing: -.045em; line-height: 1.32}
+.section-head p:not(.caption),.closing p:not(.caption) {margin-top: 14px}
+.section-head .under {margin-top: 17px}
+.roles div {border-top: 1px solid var(--line); padding: 18px 0 20px}
+.roles div:last-child {padding-bottom: 0}
+.roles dt,.sequence h3 {font-size: 19px; font-weight: 650; margin-bottom: 6px}
+.study {background: #1b3342; color: #f2f8f8; padding-block: clamp(52px,6.5vw,92px)}
+.study .caption {color: #a6d6cf}
+.case-intro {margin-block: 18px 35px; max-width: 43em; color: #c6d6da}
+.sequence {display: grid; grid-template-columns: repeat(3,1fr); list-style: none; padding: 0}
+.sequence li {border-top: 1px solid #63828c; padding: 24px 28px 0 0; position: relative}
+.sequence li::before {content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: #b3dcd3}
+.sequence p,.study aside {color: #c8d6da}
+.study aside {margin-top: 33px; border-top: 1px solid #44606e; padding-top: 17px; font-size: 13px; line-height: 1.85}
+.closing {padding-block: clamp(55px,6vw,90px); justify-content: space-between; gap: 36px}
+.closing .primary {flex: none}
+footer {border-top: 1px solid var(--line); padding-block: 22px; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--text)}
+@media (max-width: 780px) {
+  .masthead {height: 60px}
+  .opening {grid-template-columns: 1fr; gap: 28px; padding-block: 38px}
+  h1 br {display: none}
+  h1 {font-size: clamp(27px,5.5vw,41px); margin-block: 15px}
+  h1 > span {font-size: clamp(67px,13vw,88px); margin-bottom: 9px}
+  .actions {margin-top: 20px}
+  .work {grid-template-columns: 1fr; gap: 24px}
+  .closing {align-items: start; flex-direction: column; gap: 22px}
+}
+@media (max-width: 600px) {
+  .sequence {grid-template-columns: 1fr; gap: 0}
+  .sequence li {border-top: 0; border-left: 1px solid #63828c; padding: 0 0 24px 22px; margin-left: 4px}
+  .sequence li::before {top: 9px; left: -4px}
+  .sequence li:last-child {padding-bottom: 0}
+  .primary,.under {font-size: 13px}
+  .instrument figcaption {font-size: 11px}
+}
+@media (prefers-reduced-motion: reduce) {:root {scroll-behavior: auto}}
