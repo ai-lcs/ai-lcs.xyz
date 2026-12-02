@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#edf2f3">
-  <meta name="description" content="沿着一滴血认识连续性肾脏替代治疗设备，读懂滤器、四种常见模式，以及软件怎样通过设备反馈完成一次模拟换袋。">
+  <meta name="description" content="李承晟的 CRRT 项目记录：虚拟设备控制界面、软件联调与交互式三维模型。">
   <meta property="og:title" content="CRRT 设备与软件 · 李承晟">
-  <meta property="og:description" content="从血液回路到换袋联调，一份可以亲手探索的设备指南。">
+  <meta property="og:description" content="虚拟设备控制界面与软件联调项目。">
   <meta property="og:image" content="https://ai-lcs.xyz/assets/crrt/device.webp">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/crrt/portfolio.css">
@@ -22,12 +22,11 @@
     <article>
       <header class="opening shell" id="device">
         <div class="intro">
-          <p class="byline">导师指导项目 <span></span> 设备与软件仿真</p>
-          <h1><span lang="en">CRRT</span>血液离开人体后，<br>会经过什么？</h1>
-          <p class="lead">CRRT 是连续性肾脏替代治疗。血液被引入体外回路，流过滤器，再回到人体。设备在这个过程中缓慢、持续地移除水分和部分溶质。</p>
+          <p class="byline">导师指导项目 <span></span> 2026.09 至今</p>
+          <h1><span lang="en">CRRT</span>设备与软件仿真</h1>
+          <p class="lead">CRRT（连续性肾脏替代治疗）设备将血液引出体外，经滤器移除水分和部分溶质，再送回人体。模型中可以看到血泵、滤器和管路的位置。</p>
           <div class="actions">
-            <a class="primary" href="crrt-model.html#blood">跟着血液走一圈 <span aria-hidden="true">→</span></a>
-            <a class="under" href="crrt-model.html#device">查看半透视整机 <span aria-hidden="true">↗</span></a>
+            <a class="primary" href="crrt-model.html#device">查看半透视整机 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <figure class="instrument">
@@ -42,68 +41,16 @@
           <figcaption><span>人体与体外回路</span><span>教学模型</span></figcaption>
         </figure>
       </header>
-      <nav class="chapter-nav shell" aria-label="本页章节">
-        <a href="#blood">血液回路 ↓</a><a href="#filter">滤器剖面 ↓</a><a href="#modes">四种模式 ↓</a><a href="#verification">控制与反馈 ↓</a><a href="#contribution">我的工作 ↓</a>
-      </nav>
-      <section class="chapter shell" id="blood" aria-labelledby="blood-title">
-        <div class="section-head"><p class="caption">血液回路</p><h2 id="blood-title">从人体出发，<br>再回到人体。</h2><p>先沿血液的方向走一圈。透析液和废液另有各自的管路，下一站再看它们如何与滤器相连。</p><a class="under" href="crrt-model.html#blood">逐段点亮血路 →</a></div>
-        <ol class="route">
-          <li><strong>人体 · 引血端</strong><span>血液从血管通路进入体外管线。</span></li>
-          <li><strong>血泵</strong><span>泵头挤压软管，推动血液向前。</span></li>
-          <li><strong>滤器</strong><span>血液沿中空纤维内部流过，水和部分溶质可以跨过纤维壁。</span></li>
-          <li><strong>静脉壶</strong><span>回血侧的腔室帮助截留气泡，血液继续沿回流管线前行。</span></li>
-          <li><strong>人体 · 回血端</strong><span>血液经回血通路返回人体，体外循环闭合。</span></li>
-        </ol>
-      </section>
-      <section class="filter-band" id="filter" aria-labelledby="filter-title">
-        <div class="chapter shell">
-          <div class="section-head"><p class="caption">滤器剖面</p><h2 id="filter-title">一层膜，<br>隔开两个空间。</h2><p>滤器里有许多中空纤维。放大其中一根，可以看到血液走在纤维腔内，废液从膜外侧收集。膜允许水和部分分子通过，血细胞留在血液侧。</p><a class="under" href="crrt-model.html#filter">放大滤器，观察交换 →</a></div>
-          <figure class="membrane">
-            <svg viewBox="0 0 550 250" role="img" aria-labelledby="mem-title mem-desc">
-              <title id="mem-title">一根中空纤维的局部剖面</title><desc id="mem-desc">压力差推动水跨膜，部分溶质可随水迁移。小分子也可顺浓度梯度扩散。图中箭头表示一次示意方向。</desc>
-              <defs><pattern id="pores" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#6a8389" stroke-width="3"/></pattern></defs>
-              <rect width="550" height="114" fill="#f1e5e4"/><rect y="114" width="550" height="15" fill="url(#pores)"/><rect y="129" width="550" height="121" fill="#ddece9"/>
-              <g fill="#563d43" font-size="18"><text x="18" y="36">纤维内 · 血液</text><text x="18" y="160" fill="#2b625f">膜外侧</text></g>
-              <g fill="#b25865"><ellipse cx="65" cy="76" rx="16" ry="8" transform="rotate(-15 65 76)"/><ellipse cx="149" cy="61" rx="16" ry="8" transform="rotate(16 149 61)"/></g>
-              <g fill="#b2814e"><circle cx="214" cy="81" r="5"/><circle cx="240" cy="72" r="5"/><circle cx="334" cy="88" r="5"/><circle cx="352" cy="65" r="5"/><circle cx="379" cy="80" r="5"/><circle cx="368" cy="159" r="5"/></g>
-              <g fill="#2c7d82"><path d="M220 84h9v83h10l-15 19-15-19h11z"/><circle cx="230" cy="156" r="4" fill="#cc955c"/></g>
-              <path d="M348 88c32 22-9 42 10 82" stroke="#986b47" stroke-width="3" stroke-dasharray="5 4" fill="none"/><path d="m350 168 11 11 2-16" fill="#986b47"/>
-              <g font-size="16" fill="#33545a" text-anchor="middle"><text x="223" y="218">水携带溶质</text><text x="360" y="218">小分子扩散</text></g>
-              <rect x="458" y="106" width="92" height="31" rx="6" fill="#304d56"/><text x="504" y="127" font-size="16" text-anchor="middle" fill="#fff">半透膜</text>
-            </svg>
-            <figcaption><strong>超滤与对流</strong>压力差推动水跨膜，部分溶质随水迁移。<br><strong>扩散</strong>可透过膜的小分子沿浓度梯度发生净迁移。</figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="modes shell" id="modes" aria-labelledby="modes-title">
-        <div class="section-head"><p class="caption">四种常见模式</p><h2 id="modes-title">血路相同，液路怎样改变？</h2><p>先看有没有透析液流经膜外，再看有没有置换液补入血路。两条支路的组合，有助于辨认这四种模式。</p></div>
-        <a class="under" href="crrt-model.html#modes">切换模式，对照液路 →</a>
-        <table><caption>持续性治疗的四种模式与液路</caption><thead><tr><th scope="col">模式</th><th scope="col">主要机制</th><th scope="col">辅助液路与废液来源</th></tr></thead><tbody>
-          <tr><th scope="row">SCUF<small>缓慢连续超滤</small></th><td>移除水分</td><td>关闭两条辅助液路，收集跨膜形成的超滤液。</td></tr>
-          <tr><th scope="row">CVVH<small>连续静脉–静脉血液滤过</small></th><td>对流</td><td>置换液补入血路；超滤液从膜外侧进入废液袋。</td></tr>
-          <tr><th scope="row">CVVHD<small>连续静脉–静脉血液透析</small></th><td>扩散为主</td><td>透析液流过膜外侧，流出后与净移除的水一同计入废液。</td></tr>
-          <tr><th scope="row">CVVHDF<small>连续静脉–静脉血液透析滤过</small></th><td>扩散与对流</td><td>两条支路同时启用，流出的透析液和超滤液汇入废液袋。</td></tr>
-        </tbody></table>
-        <div class="balance"><div><h3>废液袋变重，净去水可以是零吗？</h3><p>可以。在这个简化的 CVVHD 工况里，每小时流入 1,200 mL 透析液，流出同样体积的废液；两者相减，机器净去水为零。</p></div><a class="primary" href="crrt-model.html#balance">试做零平衡实验 →</a></div>
-        <p class="source">四种模式展示通用原理。<a href="https://link.springer.com/article/10.1186/s13054-016-1489-9">原理与术语来源 · Critical Care 专家共识 ↗</a></p>
-      </section>
-      <section class="study" id="verification" aria-labelledby="case-title"><div class="shell">
-        <p class="caption">CVVH · 软件联调案例</p><h2 id="case-title">挂好了新袋，软件何时恢复？</h2>
-        <p class="case-intro">从准备、进入运行到结束，软件持续核对设备状态。换袋是运行中会打断流程的一次事件。在团队的 CVVH 仿真用例中，操作者的请求、控制器的动作和秤的反馈各有自己的时刻。</p>
-        <ol class="sequence">
-          <li><h3>请求换袋</h3><p>上位机发出请求。控制器暂停相关动作，进入对应液袋的换袋状态。</p></li>
-          <li><h3>挂袋与等待反馈</h3><p>虚拟设备模拟挂上满袋。袋重发生变化，测试等待称重稳定，再提交确认。</p></li>
-          <li><h3>确认与恢复</h3><p>确认后，控制器结束旧袋记录，接续累计量并恢复运行。可以对照状态和日志，检查这次暂停前后的记录是否连续。</p></li>
-        </ol>
-        <div class="case-action"><a class="light-button" href="crrt-model.html#case">亲手完成模拟换袋 →</a><span>软件仿真案例 · 合成演示数据</span></div>
-      </div></section>
       <section class="chapter shell" id="contribution" aria-labelledby="work-title">
-        <div class="section-head"><p class="caption">我的工作</p><h2 id="work-title">让设备的反馈<br>在界面上可见。</h2><p>我从 2026 年 9 月起参与导师指导的 CRRT 项目，在团队已有的设备与软件基础上开展开发和联调。</p><a class="under" href="assets/crrt-overview.webp">查看软件结构概览 →</a></div>
-        <dl class="roles">
-          <div><dt>虚拟设备的控制界面</dt><dd>我独立设计和开发虚拟下位机控制界面，把分散的设备状态和操作入口放在一起，方便调试时对照请求与响应。</dd></div>
-          <div><dt>控制流程与联调</dt><dd>我参与 CVVH、CVVHD 相关软件流程开发，结合界面状态、设备反馈和日志检查暂停、恢复与异常路径。上面的换袋实例展示团队在虚拟设备上核对流程的方法。</dd></div>
-          <div><dt>这个公开模型</dt><dd>本页的设备与剖面按教学目的绘制。互动实验使用合成数据说明软件行为，真机性能与临床应用另需独立验证。</dd></div>
-        </dl>
+        <div class="section-head">
+          <h2 id="work-title">我在项目中的工作</h2>
+          <p>我在团队已有的设备与软件基础上，独立设计和开发虚拟下位机控制界面，并参与 CVVH、CVVHD 流程的开发与联调。</p>
+        </div>
+        <div class="section-head" id="verification">
+          <h3>一次换袋联调</h3>
+          <p>在团队的 CVVH 仿真用例中，发出换袋请求后，要等虚拟设备的称重反馈稳定，再确认恢复。联调时，我把界面状态、设备反馈和日志放在一起核对。</p>
+          <a class="under" href="crrt-model.html#case">体验模拟换袋 →</a>
+        </div>
       </section>
     </article>
   </main>
