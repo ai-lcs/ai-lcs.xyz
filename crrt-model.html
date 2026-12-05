@@ -15,7 +15,16 @@
     <script defer src="assets/crrt/modes.js"></script>
     <script defer src="assets/crrt/learn.js"></script>
     <script defer src="assets/crrt/bag-case.js"></script>
-    <script defer src="assets/crrt/exhibit.js?v=cutaway2"></script>
+    <script defer src="assets/crrt/exhibit.js?v=load3"></script>
+    <script>
+      if (location.hash === '#device') {
+        for (const file of ['three.min.js', 'OrbitControls.js', 'scene.js?v=cutaway2', 'viewer.js?v=load3']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'script'; link.href = 'assets/crrt/' + file;
+          document.head.append(link);
+        }
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#exhibit">跳到当前展项</a>
@@ -43,7 +52,7 @@
       <div class="workbench" hidden>
         <section class="stage" aria-label="三维设备视图">
           <div id="viewport" aria-label="可旋转的 CRRT 设备模型">
-            <img class="fallback" src="assets/crrt/device.webp" alt="CRRT 教学模型，前面板装有泵组，侧面连接滤器与液袋。" hidden />
+            <img class="fallback" src="assets/crrt/device.webp" alt="CRRT 教学模型，前面板装有泵组，侧面连接滤器与液袋。" />
           </div>
           <div class="stage-footer">
             <p class="gesture">拖动旋转 <span>·</span> 滚轮或双指缩放</p>
@@ -81,11 +90,13 @@
             <h2 id="part-title">整机视图</h2>
             <p id="part-description">点选模型上的部件或上方名称，观察它的位置、连接管路和流向。</p>
           </section>
-          <p id="viewer-status" role="status"></p>
+          <p id="viewer-status" role="status">正在加载三维模型…</p>
+          <button id="retry-device" type="button" hidden onclick="location.reload()">重新加载模型</button>
           <a class="diagram-route" href="#blood">沿血路看连接与流向 →</a>
         </aside>
       </div>
       </div>
     </main>
+    <script>if (location.hash === '#device') document.querySelector('.workbench').hidden = false;</script>
   </body>
 </html>

@@ -7,10 +7,10 @@
   let section;
   let lastHash;
   let viewerLoad;
-  function loadScript(name) {
+  function loadScript(file) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = 'assets/crrt/' + name + '.js' + (['scene', 'viewer'].includes(name) ? '?v=cutaway2' : '');
+      script.src = 'assets/crrt/' + file;
       script.onload = resolve;
       script.onerror = reject;
       document.head.append(script);
@@ -18,7 +18,11 @@
   }
   async function openDevice() {
     if (!viewerLoad) viewerLoad = (async () => {
-      for (const name of ['three.min', 'OrbitControls', 'scene', 'viewer']) await loadScript(name);
+      for (const file of ['three.min.js', 'OrbitControls.js', 'scene.js?v=cutaway2', 'viewer.js?v=load3']) {
+        try { await loadScript(file); }
+        catch { await loadScript(file + (file.includes('?') ? '&' : '?') + 'retry=1'); }
+      }
+      if (!window.setCRRTDeviceVisible) throw new Error('Viewer initialization failed');
     })();
     try {
       await viewerLoad;
@@ -26,7 +30,8 @@
     } catch {
       document.querySelector('.fallback').hidden = false;
       document.querySelector('#viewer-status').textContent = '三维资源未能加载。可沿血路查看带方向的图解，或刷新页面重试。';
-      bench.querySelectorAll('button').forEach(button => button.disabled = true);
+      bench.querySelectorAll('button:not(#retry-device)').forEach(button => button.disabled = true);
+      document.querySelector('#retry-device').hidden = false;
     }
   }
   function navigate() {

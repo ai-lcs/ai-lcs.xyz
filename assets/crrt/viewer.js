@@ -77,6 +77,7 @@
   motion.addEventListener('change', () => { paused = motion.matches; refresh(); });
   function showFallback() {
     $('#cutaway').hidden = true;
+    $('#retry-device').hidden = false;
     cancelAnimationFrame(frame);
     window.setCRRTDeviceVisible = visible => {
       if (visible) {
@@ -186,7 +187,7 @@
     });
     canvas.addEventListener('webglcontextlost', e => {e.preventDefault();showFallback();});
     function draw(now) {
-      const dt = Math.min((now-previous)/1000,.1); previous=now;
+      const dt = Math.max(0, Math.min((now-previous)/1000,.1)); previous=now;
       if (!paused) elapsed += dt;
       if (destination) {
         const k = 1-Math.exp(-dt*9);
@@ -195,8 +196,18 @@
       }
       controls.update();
       if (dirty || !paused) {
-        device.update(elapsed);
-        renderer.render(scene,camera);
+        try {
+          device.update(elapsed);
+          renderer.render(scene,camera);
+        } catch (error) {
+          console.warn('三维画面绘制失败', error);
+          showFallback();
+          return;
+        }
+        if (!fallback.hidden) {
+          fallback.hidden = true;
+          $('#viewer-status').textContent = '';
+        }
         dirty = false;
       }
       frame = requestAnimationFrame(draw);
