@@ -122,6 +122,21 @@ nav a:hover,
 .site-footer a:hover {
   color: var(--accent);
 }
+.home-title {
+  padding-top: clamp(36px, 5vw, 72px);
+  font-size: clamp(22px, 5vw, 56px);
+  font-weight: 400;
+  color: var(--accent);
+}
+.home-title span {
+  font-size: 1.18em;
+  font-weight: 650;
+  color: var(--ink);
+}
+.about-link {
+  color: var(--ink);
+  font-size: 14px;
+}
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 480px) 390px;
@@ -270,6 +285,37 @@ h2 {
   grid-column: 1 / -1;
   border-color: #7188a5;
   background: linear-gradient(140deg, #354963, #2b3a50);
+}
+.film-preview {
+  position: relative;
+  margin-top: 22px;
+}
+.film-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.film-preview span {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: #111c2df2;
+  font-size: 12px;
+}
+@media (min-width: 850px) {
+  .featured {
+    display: grid;
+    grid-template-columns: 1fr 40%;
+    column-gap: 32px;
+  }
+  .film-preview {
+    grid-area: 1 / 2 / 6 / 3;
+    align-self: center;
+    margin: 0;
+  }
 }
 .project-top {
   display: flex;
